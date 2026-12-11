@@ -336,6 +336,7 @@ pub async fn get_processable_return(
                     nodes {
                         id
                         processableQuantity
+                        unprocessedQuantity
                         ... on ReturnLineItem {
                             processedQuantity
                             fulfillmentLineItem { id lineItem { id } }
@@ -344,7 +345,7 @@ pub async fn get_processable_return(
                     pageInfo { hasNextPage endCursor }
                 }
                 exchangeLineItems(first: $lines) {
-                    nodes { id processableQuantity processedQuantity variantId }
+                    nodes { id processableQuantity processedQuantity unprocessedQuantity variantId }
                     pageInfo { hasNextPage endCursor }
                 }
             }
