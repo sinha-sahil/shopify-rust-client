@@ -305,6 +305,10 @@ pub struct ProcessableReturnLine {
     pub processable_quantity: i32,
     #[serde(default)]
     pub processed_quantity: i32,
+    /// Units still on the return and not yet processed. Unlike `processable_quantity`, this counts the units of a
+    /// `REQUESTED` return, which Shopify makes processable only once it is approved (`OPEN`).
+    #[serde(default)]
+    pub unprocessed_quantity: i32,
     pub fulfillment_line_item: Option<FulfillmentLineItemRef>,
 }
 
@@ -315,6 +319,9 @@ pub struct ProcessableExchangeLine {
     pub processable_quantity: i32,
     #[serde(default)]
     pub processed_quantity: i32,
+    /// Units still on the return and not yet processed; see `ProcessableReturnLine::unprocessed_quantity`.
+    #[serde(default)]
+    pub unprocessed_quantity: i32,
     pub variant_id: Option<String>,
 }
 
@@ -322,6 +329,8 @@ pub trait ProcessableLine {
     fn id(&self) -> &str;
     fn processable_quantity(&self) -> i32;
     fn processed_quantity(&self) -> i32;
+    /// Units the return still holds: what can be removed from it, approved or not.
+    fn unprocessed_quantity(&self) -> i32;
 
     fn processable(&self) -> Option<ReturnLineQuantityInput> {
         let quantity = self.processable_quantity();
@@ -343,6 +352,9 @@ impl ProcessableLine for ProcessableReturnLine {
     fn processed_quantity(&self) -> i32 {
         self.processed_quantity
     }
+    fn unprocessed_quantity(&self) -> i32 {
+        self.unprocessed_quantity
+    }
 }
 
 impl ProcessableLine for ProcessableExchangeLine {
@@ -355,6 +367,9 @@ impl ProcessableLine for ProcessableExchangeLine {
     }
     fn processed_quantity(&self) -> i32 {
         self.processed_quantity
+    }
+    fn unprocessed_quantity(&self) -> i32 {
+        self.unprocessed_quantity
     }
 }
 
@@ -600,6 +615,42 @@ mod graphql_shape_tests {
             lines.nodes[0].fulfillment_line_item.line_item.id,
             "gid://shopify/LineItem/5"
         );
+    }
+
+    #[test]
+    fn requested_return_lines_hold_units_none_of_them_processable() {
+        // What Shopify answers for a return request before it is approved, as a dev store answered it.
+        let resp: ProcessableReturnResp = serde_json::from_value(json!({
+            "return": {
+                "id": "gid://shopify/Return/1",
+                "status": "REQUESTED",
+                "returnLineItems": {
+                    "nodes": [
+                        { "id": "gid://shopify/ReturnLineItem/1", "processableQuantity": 0,
+                          "unprocessedQuantity": 2, "processedQuantity": 0,
+                          "fulfillmentLineItem": { "id": "gid://shopify/FulfillmentLineItem/7",
+                                                   "lineItem": { "id": "gid://shopify/LineItem/5" } } }
+                    ],
+                    "pageInfo": { "hasNextPage": false, "endCursor": null }
+                },
+                "exchangeLineItems": {
+                    "nodes": [{ "id": "gid://shopify/ExchangeLineItem/3", "processableQuantity": 0,
+                                "unprocessedQuantity": 1, "processedQuantity": 0,
+                                "variantId": "gid://shopify/ProductVariant/9" }],
+                    "pageInfo": { "hasNextPage": false, "endCursor": null }
+                }
+            }
+        }))
+        .expect("parses");
+        let found = resp.return_ref.expect("return");
+        assert_eq!(found.status, ReturnStatus::Requested);
+        let line = &found.return_line_items.nodes[0];
+        let exchange = &found.exchange_line_items.nodes[0];
+        assert_eq!(
+            (line.unprocessed_quantity(), exchange.unprocessed_quantity()),
+            (2, 1)
+        );
+        assert!(line.processable().is_none() && exchange.processable().is_none());
     }
 
     #[test]
