@@ -419,6 +419,20 @@ if !verify_hmac_from_headers(headers, body, app_secret) {
 }
 ```
 
+## Shop URLs
+
+Normalize any form of a `*.myshopify.com` shop URL, and read its store handle:
+
+```rust
+use shopify_client::common::shop_url::{normalize_shop_url, parse_store_handle};
+
+let shop_url = normalize_shop_url("MyStore.myshopify.com/")?;
+assert_eq!(shop_url, "https://mystore.myshopify.com");
+assert_eq!(parse_store_handle(&shop_url)?, "mystore");
+```
+
+Anything that is not a single-label `*.myshopify.com` host is an `InvalidShopUrl`.
+
 ---
 
 # Storefront API
@@ -952,6 +966,7 @@ shopify-rust-client/
     │   ├── http.rs                  #   shared reqwest client + GraphQL executors
     │   ├── utils.rs                 #   parse_response helpers
     │   ├── query_filter.rs          #   DateFilter, NumericFilter
+    │   ├── shop_url.rs              #   normalize_shop_url, parse_store_handle
     │   └── mod.rs                   #   ServiceContext
     ├── admin/                       # admin services (also re-exported as `services`)
     │   └── <service>/{mod.rs, remote.rs}   # order, subscription, discount, …, bulk_operation
