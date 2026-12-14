@@ -1,6 +1,7 @@
 pub mod gid;
 pub mod http;
 pub mod query_filter;
+pub mod shop_url;
 pub mod types;
 pub mod utils;
 
