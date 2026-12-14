@@ -17,3 +17,6 @@ groupedTypes:
 
   File:
     $ref: './types/admin/file.yaml#/File'
+
+  Customer:
+    $ref: './types/admin/customer.yaml#/Customer'

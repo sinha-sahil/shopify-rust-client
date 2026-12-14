@@ -114,6 +114,7 @@ async fn main() {
 | **`client.bulk_operation`** | GraphQL | `run_query`, `run_mutation`, `cancel`, `get`, `list`, `create_staged_upload`, `export_*`, `stream_*` |
 | **`client.theme`** | GraphQL | `list`, `get_live`, `create_preview` |
 | **`client.access_scope`** | REST | `list` |
+| **`client.customer`** | GraphQL | `search` |
 
 Admin services live under `shopify_client::admin::*` (also re-exported as `shopify_client::services::*` for back-compat with pre-0.19 releases). Request/response types live under `shopify_client::types::*`.
 
@@ -168,6 +169,21 @@ println!("Owner: {}", resp.shop.account_owner.email);
 // Lightweight status check — useful for health checks / setup wizards
 let status = client.shop.get_status().await?;
 println!("Setup required: {}", status.shop.setup_required);
+```
+
+### Customers
+
+```rust
+// Shopify search syntax; terms can be joined with OR
+let resp = client
+    .customer
+    .search(r#"phone:"+919876543210" OR phone:"9876543210""#, 5)
+    .await?;
+for c in resp.customers.nodes {
+    let email = c.default_email_address.map(|e| e.email_address);
+    let phone = c.default_phone_number.map(|p| p.phone_number);
+    println!("{} {:?} {:?}", c.id, email, phone);
+}
 ```
 
 ### Access Scopes
