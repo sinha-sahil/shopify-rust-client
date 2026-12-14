@@ -1,0 +1,63 @@
+# Customer types for Shopify Admin API.
+# Non-top file - must use full paths for all references.
+
+Customer:
+  CustomerEmailAddress:
+    type: object
+    description: 'A customer default email address (replaces the deprecated Customer.email)'
+    required:
+      - emailAddress
+    properties:
+      emailAddress:
+        type: string
+        example: priya@example.com
+
+  CustomerPhoneNumber:
+    type: object
+    description: 'A customer default phone number (replaces the deprecated Customer.phone)'
+    required:
+      - phoneNumber
+    properties:
+      phoneNumber:
+        type: string
+        description: 'E.164'
+        example: '+919876543210'
+
+  CustomerContact:
+    type: object
+    description: 'A customer from a customers search, with the fields that identify them'
+    required:
+      - id
+    properties:
+      id:
+        type: string
+        description: 'Customer GID'
+        example: gid://shopify/Customer/7036131491990
+      defaultEmailAddress:
+        $ref: './types/admin/customer.yaml#/Customer/CustomerEmailAddress'
+        description: 'Absent when the customer has no email'
+      defaultPhoneNumber:
+        $ref: './types/admin/customer.yaml#/Customer/CustomerPhoneNumber'
+        description: 'Absent when the customer has no phone'
+      firstName:
+        type: string
+      lastName:
+        type: string
+
+  CustomerContactNodes:
+    type: object
+    required:
+      - nodes
+    properties:
+      nodes:
+        type: array
+        items:
+          $ref: './types/admin/customer.yaml#/Customer/CustomerContact'
+
+  SearchCustomersResp:
+    type: object
+    required:
+      - customers
+    properties:
+      customers:
+        $ref: './types/admin/customer.yaml#/Customer/CustomerContactNodes'

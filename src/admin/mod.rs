@@ -2,6 +2,7 @@ pub mod access_scope;
 pub mod app_installation;
 pub mod bulk_operation;
 pub mod cart_transform;
+pub mod customer;
 pub mod discount;
 pub mod file;
 pub mod generated;

@@ -28,6 +28,7 @@ pub struct ShopifyClient {
     pub access_scope: admin::access_scope::AccessScope,
     pub locale: admin::locale::LocaleService,
     pub file: admin::file::FileService,
+    pub customer: admin::customer::CustomerService,
 }
 
 impl ShopifyClient {
@@ -66,7 +67,8 @@ impl ShopifyClient {
             theme: admin::theme::ThemeService::with_ctx(ctx.clone()),
             access_scope: admin::access_scope::AccessScope::with_ctx(ctx.clone()),
             locale: admin::locale::LocaleService::with_ctx(ctx.clone()),
-            file: admin::file::FileService::with_ctx(ctx),
+            file: admin::file::FileService::with_ctx(ctx.clone()),
+            customer: admin::customer::CustomerService::with_ctx(ctx),
         }
     }
 }
