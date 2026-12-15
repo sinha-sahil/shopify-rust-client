@@ -296,13 +296,13 @@ pub struct ProductVariant {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum WeightUnit {
     #[serde(rename = "GRAMS")]
-    GRAMS,
+    Grams,
     #[serde(rename = "KILOGRAMS")]
-    KILOGRAMS,
+    Kilograms,
     #[serde(rename = "OUNCES")]
-    OUNCES,
+    Ounces,
     #[serde(rename = "POUNDS")]
-    POUNDS,
+    Pounds,
 }
 
 /// Minimal product info for nested references
@@ -337,36 +337,36 @@ pub struct UnitPriceMeasurement {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum UnitPriceMeasurementMeasuredType {
     #[serde(rename = "VOLUME")]
-    VOLUME,
+    Volume,
     #[serde(rename = "WEIGHT")]
-    WEIGHT,
+    Weight,
     #[serde(rename = "LENGTH")]
-    LENGTH,
+    Length,
     #[serde(rename = "AREA")]
-    AREA,
+    Area,
 }
 
 /// Unit of measurement
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum UnitPriceMeasurementMeasuredUnit {
     #[serde(rename = "ML")]
-    ML,
+    Ml,
     #[serde(rename = "CL")]
-    CL,
+    Cl,
     #[serde(rename = "L")]
     L,
     #[serde(rename = "M3")]
     M3,
     #[serde(rename = "MG")]
-    MG,
+    Mg,
     #[serde(rename = "G")]
     G,
     #[serde(rename = "KG")]
-    KG,
+    Kg,
     #[serde(rename = "MM")]
-    MM,
+    Mm,
     #[serde(rename = "CM")]
-    CM,
+    Cm,
     #[serde(rename = "M")]
     M,
     #[serde(rename = "M2")]
@@ -570,13 +570,13 @@ pub struct Media {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum MediaContentType {
     #[serde(rename = "IMAGE")]
-    IMAGE,
+    Image,
     #[serde(rename = "VIDEO")]
-    VIDEO,
+    Video,
     #[serde(rename = "EXTERNAL_VIDEO")]
-    EXTERNALVIDEO,
+    ExternalVideo,
     #[serde(rename = "MODEL_3D")]
-    MODEL3D,
+    Model3d,
 }
 
 /// An image media type
@@ -648,9 +648,9 @@ pub struct ExternalVideo {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum MediaHost {
     #[serde(rename = "YOUTUBE")]
-    YOUTUBE,
+    Youtube,
     #[serde(rename = "VIMEO")]
-    VIMEO,
+    Vimeo,
 }
 
 /// A 3D model media type
@@ -783,32 +783,32 @@ pub struct SellingPlanAllocationEdge {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum ProductSortKeys {
     #[serde(rename = "TITLE")]
-    TITLE,
+    Title,
     #[serde(rename = "PRODUCT_TYPE")]
-    PRODUCTTYPE,
+    ProductType,
     #[serde(rename = "VENDOR")]
-    VENDOR,
+    Vendor,
     #[serde(rename = "UPDATED_AT")]
-    UPDATEDAT,
+    UpdatedAt,
     #[serde(rename = "CREATED_AT")]
-    CREATEDAT,
+    CreatedAt,
     #[serde(rename = "BEST_SELLING")]
-    BESTSELLING,
+    BestSelling,
     #[serde(rename = "PRICE")]
-    PRICE,
+    Price,
     #[serde(rename = "ID")]
-    ID,
+    Id,
     #[serde(rename = "RELEVANCE")]
-    RELEVANCE,
+    Relevance,
 }
 
 /// Intent for product recommendations
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum ProductRecommendationIntent {
     #[serde(rename = "RELATED")]
-    RELATED,
+    Related,
     #[serde(rename = "COMPLEMENTARY")]
-    COMPLEMENTARY,
+    Complementary,
 }
 
 /// Arguments for fetching products

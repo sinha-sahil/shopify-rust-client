@@ -46,10 +46,13 @@ let product = store.product.get_by_handle("my-product").await?;
 [dependencies]
 
 # Admin API only (the common case)
-shopify-client = "0.19"
+shopify-client = "2"
 
 # Admin API + Storefront API
-shopify-client = { version = "0.19", features = ["storefront"] }
+shopify-client = { version = "2", features = ["storefront"] }
+
+# App Bridge session-token verification
+shopify-client = { version = "2", features = ["session-token"] }
 ```
 
 With the `storefront` feature enabled, the Storefront client is available as `shopify_client::storefront`:
@@ -82,7 +85,7 @@ async fn main() {
     let client = ShopifyClient::new(
         "https://your-shop.myshopify.com".to_string(),
         "your-admin-access-token".to_string(),
-        None, // defaults to API version 2026-01
+        None, // defaults to shopify_client::common::DEFAULT_API_VERSION (2026-04)
     );
 
     // Every service is a field on the client
@@ -409,15 +412,20 @@ match parse_webhook_with_header(topic_header, payload) {
 }
 ```
 
-HMAC verification helpers live in `shopify_client::webhooks::verify`:
+Read the webhook headers, check the HMAC shape cheaply, then verify it:
 
 ```rust
-use shopify_client::webhooks::verify::{verify_hmac, verify_hmac_from_headers};
+use shopify_client::webhooks::{is_hmac_shaped, verify_hmac, WebhookHeaders};
 
-if !verify_hmac_from_headers(headers, body, app_secret) {
+let webhook = WebhookHeaders::read(&headers);
+let hmac = webhook.hmac.unwrap_or_default();
+if !is_hmac_shaped(hmac) || verify_hmac(hmac, body, app_secret).is_err() {
     return Err("invalid webhook signature");
 }
+let (shop_domain, topic) = (webhook.shop_domain, webhook.topic);
 ```
+
+`WebhookHeaders::read` matches header names in any case.
 
 ## Shop URLs
 
@@ -433,11 +441,38 @@ assert_eq!(parse_store_handle(&shop_url)?, "mystore");
 
 Anything that is not a single-label `*.myshopify.com` host is an `InvalidShopUrl`.
 
+## Session tokens
+
+> Requires the **`session-token`** Cargo feature.
+
+Verify an App Bridge session token from the embedded admin. It checks the HS256 signature with your app secret, `aud`, `exp`, `nbf`, that `dest` is a shop, and that `iss` is that shop's `/admin` (POS, checkout and customer-account tokens are signed with the same secret, so a signature alone does not prove the merchant sent it):
+
+```rust
+use shopify_client::oauth::{peek_session_token, verify_session_token};
+
+let verified = verify_session_token(token, client_id, client_secret)?;
+assert_eq!(verified.shop_url, "https://mystore.myshopify.com");
+
+let unverified = peek_session_token(token)?;
+```
+
+`peek_session_token` reads the claims without checking anything; use it only to choose which app secret to verify with.
+
+## GIDs
+
+```rust
+use shopify_client::common::gid::Gid;
+
+assert_eq!(Gid::of(Gid::ORDER, "1001").to_string(), "gid://shopify/Order/1001");
+assert_eq!(Gid::id_of("gid://shopify/Order/1001"), "1001");
+assert_eq!(Gid::cart_token_of("gid://shopify/Cart/tok?key=k"), "tok?key=k");
+```
+
 ---
 
 # Storefront API
 
-> Requires the **`storefront`** Cargo feature: `shopify-client = { version = "0.19", features = ["storefront"] }`
+> Requires the **`storefront`** Cargo feature: `shopify-client = { version = "2", features = ["storefront"] }`
 
 The Storefront API is what custom storefronts, BFFs, edge functions, and headless commerce backends use to read the public catalog and manage shopper carts. Requests use a **Storefront access token** (different from the Admin token) sent as `X-Shopify-Storefront-Access-Token`, against the `/api/{version}/graphql.json` endpoint.
 
@@ -584,6 +619,7 @@ let resp = store.cart.create(CartInput {
     buyer_identity: None,
     discount_codes: None,
     gift_card_codes: None,
+    delivery: None,
     metafields: None,
 }).await?;
 let cart_id = resp.cart_create
@@ -595,7 +631,7 @@ let cart_id = resp.cart_create
 let resp = store.cart.add_lines(&cart_id, vec![
     CartLineInput {
         merchandise_id: "gid://shopify/ProductVariant/111".to_string(),
-        quantity: Some(2),
+        quantity: 2,
         attributes: None,
         selling_plan_id: None,
     },
@@ -904,21 +940,21 @@ let resp = store.metaobject.get_many(GetMetaobjectsArgs {
 Both clients support optional before/after hooks on every request — useful for logging, metrics, and tracing.
 
 ```rust
-use shopify_client::ShopifyClient;
+use shopify_client::{RequestCallbacks, ShopifyClient};
 use std::sync::Arc;
 
-let client = ShopifyClient::new_with_callbacks(
-    shop_url, admin_token, None,
+let callbacks = Arc::new(RequestCallbacks::new(
     Some(Arc::new(|url, body, _headers| {
         println!("-> {} ({} bytes)", url, body.map_or(0, |b| b.len()));
     })),
     Some(Arc::new(|url, resp, _headers| {
         println!("<- {} ({} bytes)", url, resp.len());
     })),
-);
+));
+let client = ShopifyClient::new_with_callbacks(shop_url, admin_token, None, callbacks.clone());
 ```
 
-`ShopifyStorefront::new_with_callbacks` has the exact same signature. Properties:
+`ShopifyStorefront::new_with_callbacks` takes the same arguments, so one `Arc<RequestCallbacks>` serves both clients and every service. Properties:
 
 - Fires on every REST and GraphQL request.
 - The shop-level access token is **never** passed to callbacks.
@@ -967,11 +1003,13 @@ shopify-rust-client/
     │   ├── utils.rs                 #   parse_response helpers
     │   ├── query_filter.rs          #   DateFilter, NumericFilter
     │   ├── shop_url.rs              #   normalize_shop_url, parse_store_handle
+    │   ├── gid.rs                   #   Gid
     │   └── mod.rs                   #   ServiceContext
     ├── admin/                       # admin services (also re-exported as `services`)
     │   └── <service>/{mod.rs, remote.rs}   # order, subscription, discount, …, bulk_operation
     ├── types/                       # admin request/response types
-    ├── webhooks/                    # compliance webhook parsing + HMAC verify
+    ├── oauth/                       # token exchange; session-token verify (`session-token` feature)
+    ├── webhooks/                    # webhook parsing, headers, HMAC verify
     └── storefront/                  # behind the `storefront` feature
         ├── mod.rs                   #   ShopifyStorefront
         ├── fragments/               #   GraphQL fragments shared across services

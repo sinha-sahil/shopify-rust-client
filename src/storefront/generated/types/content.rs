@@ -223,25 +223,25 @@ pub struct Menu {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum MenuItemType {
     #[serde(rename = "HTTP")]
-    HTTP,
+    Http,
     #[serde(rename = "COLLECTION")]
-    COLLECTION,
+    Collection,
     #[serde(rename = "PRODUCT")]
-    PRODUCT,
+    Product,
     #[serde(rename = "PAGE")]
-    PAGE,
+    Page,
     #[serde(rename = "BLOG")]
-    BLOG,
+    Blog,
     #[serde(rename = "ARTICLE")]
-    ARTICLE,
+    Article,
     #[serde(rename = "SHOP_POLICY")]
-    SHOPPOLICY,
+    ShopPolicy,
     #[serde(rename = "SEARCH")]
-    SEARCH,
+    Search,
     #[serde(rename = "CATALOG")]
-    CATALOG,
+    Catalog,
     #[serde(rename = "FRONTPAGE")]
-    FRONTPAGE,
+    Frontpage,
 }
 
 /// Type of resource a menu item links to
@@ -293,45 +293,45 @@ pub struct MenuItemResource {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum PageSortKeys {
     #[serde(rename = "TITLE")]
-    TITLE,
+    Title,
     #[serde(rename = "UPDATED_AT")]
-    UPDATEDAT,
+    UpdatedAt,
     #[serde(rename = "ID")]
-    ID,
+    Id,
     #[serde(rename = "RELEVANCE")]
-    RELEVANCE,
+    Relevance,
 }
 
 /// Sort keys for blog queries
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum BlogSortKeys {
     #[serde(rename = "TITLE")]
-    TITLE,
+    Title,
     #[serde(rename = "HANDLE")]
-    HANDLE,
+    Handle,
     #[serde(rename = "ID")]
-    ID,
+    Id,
     #[serde(rename = "RELEVANCE")]
-    RELEVANCE,
+    Relevance,
 }
 
 /// Sort keys for article queries
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum ArticleSortKeys {
     #[serde(rename = "TITLE")]
-    TITLE,
+    Title,
     #[serde(rename = "BLOG_TITLE")]
-    BLOGTITLE,
+    BlogTitle,
     #[serde(rename = "AUTHOR")]
-    AUTHOR,
+    Author,
     #[serde(rename = "UPDATED_AT")]
-    UPDATEDAT,
+    UpdatedAt,
     #[serde(rename = "PUBLISHED_AT")]
-    PUBLISHEDAT,
+    PublishedAt,
     #[serde(rename = "ID")]
-    ID,
+    Id,
     #[serde(rename = "RELEVANCE")]
-    RELEVANCE,
+    Relevance,
 }
 
 /// Arguments for fetching pages

@@ -1,3 +1,9 @@
+use std::collections::HashMap;
+
+const HMAC_HEADER: &str = "x-shopify-hmac-sha256";
+const SHOP_DOMAIN_HEADER: &str = "x-shopify-shop-domain";
+const TOPIC_HEADER: &str = "x-shopify-topic";
+
 #[derive(serde::Deserialize, Debug, Clone, serde::Serialize)]
 pub struct WebhookCustomer {
     pub id: u64,
@@ -112,3 +118,26 @@ impl std::fmt::Display for VerificationError {
 }
 
 impl std::error::Error for VerificationError {}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct WebhookHeaders<'a> {
+    pub hmac: Option<&'a str>,
+    pub shop_domain: Option<&'a str>,
+    pub topic: Option<&'a str>,
+}
+
+impl<'a> WebhookHeaders<'a> {
+    pub fn read(headers: &'a HashMap<String, String>) -> Self {
+        let find = |name: &str| {
+            headers
+                .iter()
+                .find(|(key, _)| key.eq_ignore_ascii_case(name))
+                .map(|(_, value)| value.as_str())
+        };
+        Self {
+            hmac: find(HMAC_HEADER),
+            shop_domain: find(SHOP_DOMAIN_HEADER),
+            topic: find(TOPIC_HEADER),
+        }
+    }
+}

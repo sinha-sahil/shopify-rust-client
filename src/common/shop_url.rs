@@ -31,12 +31,10 @@ pub fn normalize_shop_url(shop: &str) -> Result<String, InvalidShopUrl> {
 }
 
 pub fn parse_store_handle(shop_url: &str) -> Result<String, InvalidShopUrl> {
-    shop_url
+    let normalized = normalize_shop_url(shop_url)?;
+    normalized
         .strip_prefix("https://")
-        .unwrap_or(shop_url)
-        .trim_end_matches('/')
-        .strip_suffix(MYSHOPIFY_SUFFIX)
-        .filter(|handle| !handle.is_empty())
+        .and_then(|host| host.strip_suffix(MYSHOPIFY_SUFFIX))
         .map(str::to_string)
         .ok_or_else(|| InvalidShopUrl(shop_url.to_string()))
 }

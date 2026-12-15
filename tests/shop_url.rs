@@ -82,3 +82,23 @@ fn should_return_the_handle_when_the_url_is_a_shop_url() -> Result<(), InvalidSh
 fn should_refuse_when_the_url_is_not_a_shop_url() {
     assert!(parse_store_handle("https://store.example.com").is_err());
 }
+
+#[test]
+fn should_return_the_handle_when_the_url_is_bare_http_or_capitalised() -> Result<(), InvalidShopUrl>
+{
+    assert_eq!(parse_store_handle("mystore.myshopify.com")?, "mystore");
+    assert_eq!(
+        parse_store_handle("http://mystore.myshopify.com")?,
+        "mystore"
+    );
+    assert_eq!(
+        parse_store_handle(" https://MyStore.myshopify.com/ ")?,
+        "mystore"
+    );
+    Ok(())
+}
+
+#[test]
+fn should_refuse_a_handle_when_the_subdomain_is_nested() {
+    assert!(parse_store_handle("https://a.b.myshopify.com").is_err());
+}

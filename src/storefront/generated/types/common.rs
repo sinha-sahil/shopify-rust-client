@@ -103,9 +103,9 @@ pub struct Count {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum CountPrecision {
     #[serde(rename = "EXACT")]
-    EXACT,
+    Exact,
     #[serde(rename = "AT_LEAST")]
-    ATLEAST,
+    AtLeast,
 }
 
 /// Price range for a product (deprecated - use ProductPriceRange)

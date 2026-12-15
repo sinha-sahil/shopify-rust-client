@@ -10,123 +10,123 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum OrderCancelReason {
     #[serde(rename = "CUSTOMER")]
-    CUSTOMER,
+    Customer,
     #[serde(rename = "FRAUD")]
-    FRAUD,
+    Fraud,
     #[serde(rename = "INVENTORY")]
-    INVENTORY,
+    Inventory,
     #[serde(rename = "DECLINED")]
-    DECLINED,
+    Declined,
     #[serde(rename = "OTHER")]
-    OTHER,
+    Other,
 }
 
 /// Fulfillment status of an order
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum OrderFulfillmentStatus {
     #[serde(rename = "UNFULFILLED")]
-    UNFULFILLED,
+    Unfulfilled,
     #[serde(rename = "PARTIALLY_FULFILLED")]
-    PARTIALLYFULFILLED,
+    PartiallyFulfilled,
     #[serde(rename = "FULFILLED")]
-    FULFILLED,
+    Fulfilled,
     #[serde(rename = "RESTOCKED")]
-    RESTOCKED,
+    Restocked,
     #[serde(rename = "PENDING_FULFILLMENT")]
-    PENDINGFULFILLMENT,
+    PendingFulfillment,
     #[serde(rename = "OPEN")]
-    OPEN,
+    Open,
     #[serde(rename = "IN_PROGRESS")]
-    INPROGRESS,
+    InProgress,
     #[serde(rename = "ON_HOLD")]
-    ONHOLD,
+    OnHold,
     #[serde(rename = "SCHEDULED")]
-    SCHEDULED,
+    Scheduled,
 }
 
 /// Financial status of an order
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum OrderFinancialStatus {
     #[serde(rename = "PENDING")]
-    PENDING,
+    Pending,
     #[serde(rename = "AUTHORIZED")]
-    AUTHORIZED,
+    Authorized,
     #[serde(rename = "PARTIALLY_PAID")]
-    PARTIALLYPAID,
+    PartiallyPaid,
     #[serde(rename = "PARTIALLY_REFUNDED")]
-    PARTIALLYREFUNDED,
+    PartiallyRefunded,
     #[serde(rename = "VOIDED")]
-    VOIDED,
+    Voided,
     #[serde(rename = "PAID")]
-    PAID,
+    Paid,
     #[serde(rename = "REFUNDED")]
-    REFUNDED,
+    Refunded,
 }
 
 /// How a discount is allocated
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum DiscountAllocationMethod {
     #[serde(rename = "ACROSS")]
-    ACROSS,
+    Across,
     #[serde(rename = "EACH")]
-    EACH,
+    Each,
     #[serde(rename = "ONE")]
-    ONE,
+    One,
 }
 
 /// What a discount targets
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum DiscountTargetSelection {
     #[serde(rename = "ALL")]
-    ALL,
+    All,
     #[serde(rename = "ENTITLED")]
-    ENTITLED,
+    Entitled,
     #[serde(rename = "EXPLICIT")]
-    EXPLICIT,
+    Explicit,
 }
 
 /// Type of discount target
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum DiscountTargetType {
     #[serde(rename = "LINE_ITEM")]
-    LINEITEM,
+    LineItem,
     #[serde(rename = "SHIPPING_LINE")]
-    SHIPPINGLINE,
+    ShippingLine,
 }
 
 /// Error codes for customer operations
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum CustomerUserErrorCode {
     #[serde(rename = "BLANK")]
-    BLANK,
+    Blank,
     #[serde(rename = "INVALID")]
-    INVALID,
+    Invalid,
     #[serde(rename = "TAKEN")]
-    TAKEN,
+    Taken,
     #[serde(rename = "TOO_LONG")]
-    TOOLONG,
+    TooLong,
     #[serde(rename = "TOO_SHORT")]
-    TOOSHORT,
+    TooShort,
     #[serde(rename = "UNIDENTIFIED_CUSTOMER")]
-    UNIDENTIFIEDCUSTOMER,
+    UnidentifiedCustomer,
     #[serde(rename = "CUSTOMER_DISABLED")]
-    CUSTOMERDISABLED,
+    CustomerDisabled,
     #[serde(rename = "PASSWORD_STARTS_OR_ENDS_WITH_WHITESPACE")]
-    PASSWORDSTARTSORENDSWITHWHITESPACE,
+    PasswordStartsOrEndsWithWhitespace,
     #[serde(rename = "CONTAINS_HTML_TAGS")]
-    CONTAINSHTMLTAGS,
+    ContainsHtmlTags,
     #[serde(rename = "CONTAINS_URL")]
-    CONTAINSURL,
+    ContainsUrl,
     #[serde(rename = "TOKEN_INVALID")]
-    TOKENINVALID,
+    TokenInvalid,
     #[serde(rename = "ALREADY_ENABLED")]
-    ALREADYENABLED,
+    AlreadyEnabled,
     #[serde(rename = "NOT_FOUND")]
-    NOTFOUND,
+    NotFound,
     #[serde(rename = "BAD_DOMAIN")]
-    BADDOMAIN,
+    BadDomain,
     #[serde(rename = "INVALID_MULTIPASS_REQUEST")]
-    INVALIDMULTIPASSREQUEST,
+    InvalidMultipassRequest,
 }
 
 /// A customer account with contact information and order history

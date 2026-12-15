@@ -167,9 +167,9 @@ pub struct CartDeliveryGroupEdge {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum CartDeliveryGroupType {
     #[serde(rename = "ONE_TIME_PURCHASE")]
-    ONETIMEPURCHASE,
+    OneTimePurchase,
     #[serde(rename = "SUBSCRIPTION")]
-    SUBSCRIPTION,
+    Subscription,
 }
 
 /// A delivery option for a cart delivery group
@@ -196,17 +196,17 @@ pub struct CartDeliveryOption {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum DeliveryMethodType {
     #[serde(rename = "SHIPPING")]
-    SHIPPING,
+    Shipping,
     #[serde(rename = "PICK_UP")]
-    PICKUP,
+    PickUp,
     #[serde(rename = "RETAIL")]
-    RETAIL,
+    Retail,
     #[serde(rename = "LOCAL")]
-    LOCAL,
+    Local,
     #[serde(rename = "PICKUP_POINT")]
-    PICKUPPOINT,
+    PickupPoint,
     #[serde(rename = "NONE")]
-    NONE,
+    None,
 }
 
 /// A delivery address preference
@@ -234,17 +234,17 @@ pub struct CartWarning {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum CartWarningCode {
     #[serde(rename = "MERCHANDISE_NOT_ENOUGH_STOCK")]
-    MERCHANDISENOTENOUGHSTOCK,
+    MerchandiseNotEnoughStock,
     #[serde(rename = "MERCHANDISE_OUT_OF_STOCK")]
-    MERCHANDISEOUTOFSTOCK,
+    MerchandiseOutOfStock,
     #[serde(rename = "PAYMENTS_GIFT_CARD_UNUSABLE")]
-    PAYMENTSGIFTCARDUNUSABLE,
+    PaymentsGiftCardUnusable,
     #[serde(rename = "CHECKOUT_THROTTLED")]
-    CHECKOUTTHROTTLED,
+    CheckoutThrottled,
     #[serde(rename = "DELIVERY_GROUP_PARTIALLY_AVAILABLE")]
-    DELIVERYGROUPPARTIALLYAVAILABLE,
+    DeliveryGroupPartiallyAvailable,
     #[serde(rename = "DELIVERY_GROUP_UNAVAILABLE")]
-    DELIVERYGROUPUNAVAILABLE,
+    DeliveryGroupUnavailable,
 }
 
 /// A discount code applied to the cart
@@ -356,9 +356,9 @@ pub struct CartLineInstructions {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum CartLineInstructionDiscounts {
     #[serde(rename = "APPLY")]
-    APPLY,
+    Apply,
     #[serde(rename = "IGNORE")]
-    IGNORE,
+    Ignore,
 }
 
 /// Parent relationship for a cart line
@@ -375,7 +375,7 @@ pub struct CartLineParentRelationship {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum CartLineParentType {
     #[serde(rename = "BUNDLE")]
-    BUNDLE,
+    Bundle,
 }
 
 /// The merchandise in a cart line (ProductVariant)
@@ -545,9 +545,9 @@ pub struct SellingPlanCheckoutCharge {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum SellingPlanCheckoutChargeType {
     #[serde(rename = "PERCENTAGE")]
-    PERCENTAGE,
+    Percentage,
     #[serde(rename = "PRICE")]
-    PRICE,
+    Price,
 }
 
 /// The value of the checkout charge (percentage or money)
@@ -599,13 +599,13 @@ pub struct SellingPlanRecurringDeliveryPolicy {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum SellingPlanInterval {
     #[serde(rename = "DAY")]
-    DAY,
+    Day,
     #[serde(rename = "WEEK")]
-    WEEK,
+    Week,
     #[serde(rename = "MONTH")]
-    MONTH,
+    Month,
     #[serde(rename = "YEAR")]
-    YEAR,
+    Year,
 }
 
 /// Price adjustment for a selling plan
@@ -623,31 +623,31 @@ pub struct SellingPlanPriceAdjustment {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum CartUserErrorCode {
     #[serde(rename = "INVALID")]
-    INVALID,
+    Invalid,
     #[serde(rename = "LESS_THAN")]
-    LESSTHAN,
+    LessThan,
     #[serde(rename = "GREATER_THAN")]
-    GREATERTHAN,
+    GreaterThan,
     #[serde(rename = "INVALID_MERCHANDISE_LINE")]
-    INVALIDMERCHANDISELINE,
+    InvalidMerchandiseLine,
     #[serde(rename = "MISSING_DISCOUNT_CODE")]
-    MISSINGDISCOUNTCODE,
+    MissingDiscountCode,
     #[serde(rename = "MISSING_NOTE")]
-    MISSINGNOTE,
+    MissingNote,
     #[serde(rename = "INVALID_DELIVERY_GROUP")]
-    INVALIDDELIVERYGROUP,
+    InvalidDeliveryGroup,
     #[serde(rename = "INVALID_DELIVERY_OPTION")]
-    INVALIDDELIVERYOPTION,
+    InvalidDeliveryOption,
     #[serde(rename = "INVALID_METAFIELDS")]
-    INVALIDMETAFIELDS,
+    InvalidMetafields,
     #[serde(rename = "GIFT_CARD_UNUSABLE")]
-    GIFTCARDUNUSABLE,
+    GiftCardUnusable,
     #[serde(rename = "PRODUCT_NOT_AVAILABLE")]
-    PRODUCTNOTAVAILABLE,
+    ProductNotAvailable,
     #[serde(rename = "INVALID_INPUT")]
-    INVALIDINPUT,
+    InvalidInput,
     #[serde(rename = "VALIDATION_ERROR")]
-    VALIDATIONERROR,
+    ValidationError,
 }
 
 /// An error that occurred during a cart operation
@@ -666,7 +666,7 @@ pub struct CartLineInput {
     #[serde(rename = "merchandiseId")]
     pub merchandise_id: String,
     /// The quantity to add
-    pub quantity: f64,
+    pub quantity: i32,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub attributes: Option<Vec<Attribute>>,
     /// The ID of the selling plan
@@ -682,7 +682,7 @@ pub struct CartLineUpdateInput {
     pub id: String,
     /// The new quantity
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub quantity: Option<f64>,
+    pub quantity: Option<i32>,
     /// The new merchandise ID
     #[serde(rename = "merchandiseId")]
     #[serde(skip_serializing_if = "Option::is_none")]
