@@ -53,6 +53,9 @@ shopify-client = { version = "2", features = ["storefront"] }
 
 # App Bridge session-token verification
 shopify-client = { version = "2", features = ["session-token"] }
+
+# Log every request and response through `tracing`
+shopify-client = { version = "2", features = ["tracing"] }
 ```
 
 With the `storefront` feature enabled, the Storefront client is available as `shopify_client::storefront`:
@@ -961,6 +964,8 @@ let client = ShopifyClient::new_with_callbacks(shop_url, admin_token, None, call
 - The request `body` *can* contain other sensitive values that travel as GraphQL variables — most notably a **customer access token** on storefront cart/customer mutations, and passwords on `customerCreate` / `customerReset`. Treat the body as sensitive; avoid logging it verbatim to shared destinations.
 - Panic-safe — a panicking callback won't crash the request flow.
 
+With the `tracing` feature, every request and response is also logged as a `tracing` `info` event (`Shopify request` / `Shopify response`) with the URL and the body size in bytes, never the body itself. It needs no callbacks, so `ShopifyClient::new` logs too.
+
 ## Error Handling
 
 All methods on both clients return `Result<T, APIError>`:
@@ -972,6 +977,8 @@ pub enum APIError {
     NetworkError,                    // Connection / timeout failure
 }
 ```
+
+`APIError` implements `Display` and `std::error::Error`: a `ServerError` displays Shopify's errors, `FailedToParse` displays `unexpected response format` and `NetworkError` displays `network error`.
 
 For GraphQL errors, `APIError::ServerError.errors` includes Shopify's error code where available — e.g. `[THROTTLED] Throttled` — so callers can classify failures for retry without parsing free text.
 
