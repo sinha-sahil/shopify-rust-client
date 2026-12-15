@@ -1,4 +1,5 @@
 use reqwest::header::HeaderMap;
+use std::fmt;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
 
@@ -8,6 +9,18 @@ pub enum APIError {
     FailedToParse,
     NetworkError,
 }
+
+impl fmt::Display for APIError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            APIError::ServerError { errors } => f.write_str(errors),
+            APIError::FailedToParse => f.write_str("unexpected response format"),
+            APIError::NetworkError => f.write_str("network error"),
+        }
+    }
+}
+
+impl std::error::Error for APIError {}
 
 #[derive(serde::Deserialize, Debug)]
 pub struct ErrorResp {
@@ -74,6 +87,8 @@ impl RequestCallbacks {
     }
 
     pub fn call_before(&self, url: &str, body: Option<&str>, headers: &HeaderMap) {
+        #[cfg(feature = "tracing")]
+        tracing::info!(url = %url, bytes = body.map_or(0, str::len), "Shopify request");
         if let Some(callback) = &self.before_request {
             let _ = catch_unwind(AssertUnwindSafe(|| {
                 callback(url, body, headers);
@@ -82,6 +97,8 @@ impl RequestCallbacks {
     }
 
     pub fn call_after(&self, url: &str, response_body: &str, headers: &HeaderMap) {
+        #[cfg(feature = "tracing")]
+        tracing::info!(url = %url, bytes = response_body.len(), "Shopify response");
         if let Some(callback) = &self.after_request {
             let _ = catch_unwind(AssertUnwindSafe(|| {
                 callback(url, response_body, headers);
