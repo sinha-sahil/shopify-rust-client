@@ -12,6 +12,8 @@ pub use admin as services;
 pub use common::types::{AfterRequestCallback, BeforeRequestCallback, RequestCallbacks};
 pub use common::ServiceContext;
 
+use common::DEFAULT_API_VERSION;
+
 pub struct ShopifyClient {
     pub order: admin::order::Order,
     pub returns: admin::returns::Returns,
@@ -32,22 +34,26 @@ pub struct ShopifyClient {
 
 impl ShopifyClient {
     pub fn new(shop_url: String, access_token: String, api_version: Option<String>) -> Self {
-        Self::new_with_callbacks(shop_url, access_token, api_version, None, None)
+        Self::new_with_callbacks(
+            shop_url,
+            access_token,
+            api_version,
+            Arc::new(RequestCallbacks::none()),
+        )
     }
 
     pub fn new_with_callbacks(
         shop_url: String,
         access_token: String,
         api_version: Option<String>,
-        before_request: Option<BeforeRequestCallback>,
-        after_request: Option<AfterRequestCallback>,
+        callbacks: Arc<RequestCallbacks>,
     ) -> Self {
-        let api_version = api_version.unwrap_or_else(|| "2026-01".to_string());
+        let api_version = api_version.unwrap_or_else(|| DEFAULT_API_VERSION.to_string());
         let ctx = ServiceContext::new(
             Arc::new(shop_url),
             Arc::new(api_version),
             Arc::new(access_token),
-            Arc::new(RequestCallbacks::new(before_request, after_request)),
+            callbacks,
         );
 
         ShopifyClient {

@@ -4,23 +4,23 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum StorefrontErrorCode {
     #[serde(rename = "THROTTLED")]
-    THROTTLED,
+    Throttled,
     #[serde(rename = "ACCESS_DENIED")]
-    ACCESSDENIED,
+    AccessDenied,
     #[serde(rename = "SHOP_INACTIVE")]
-    SHOPINACTIVE,
+    ShopInactive,
     #[serde(rename = "INTERNAL_SERVER_ERROR")]
-    INTERNALSERVERERROR,
+    InternalServerError,
     #[serde(rename = "UNPROCESSABLE")]
-    UNPROCESSABLE,
+    Unprocessable,
     #[serde(rename = "INVALID_ARGUMENT")]
-    INVALIDARGUMENT,
+    InvalidArgument,
     #[serde(rename = "NOT_FOUND")]
-    NOTFOUND,
+    NotFound,
     #[serde(rename = "TOO_COMPLEX")]
-    TOOCOMPLEX,
+    TooComplex,
     #[serde(rename = "TIMEOUT")]
-    TIMEOUT,
+    Timeout,
 }
 
 /// An error from the Storefront API

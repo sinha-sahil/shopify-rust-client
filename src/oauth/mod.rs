@@ -1,6 +1,12 @@
 pub mod types;
+#[cfg(feature = "session-token")]
+pub mod verify;
 
 pub use types::AccessTokenResponse;
+#[cfg(feature = "session-token")]
+pub use types::{SessionTokenClaims, SessionTokenError, VerifiedSessionToken};
+#[cfg(feature = "session-token")]
+pub use verify::{peek_session_token, verify_session_token};
 
 use crate::common::http::http_client;
 use crate::common::types::APIError;

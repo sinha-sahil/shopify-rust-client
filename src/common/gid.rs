@@ -9,6 +9,7 @@ pub struct Gid<'a> {
 }
 
 impl<'a> Gid<'a> {
+    pub const CART: &'static str = "Cart";
     pub const ORDER: &'static str = "Order";
     pub const PRODUCT_VARIANT: &'static str = "ProductVariant";
 
@@ -30,6 +31,14 @@ impl<'a> Gid<'a> {
                 .unwrap_or(rest),
             None => value,
         }
+    }
+
+    pub fn cart_token_of(value: &str) -> &str {
+        value
+            .strip_prefix(GID_PREFIX)
+            .and_then(|rest| rest.strip_prefix(Self::CART))
+            .and_then(|rest| rest.strip_prefix('/'))
+            .unwrap_or(value)
     }
 
     pub fn kind(&self) -> &'a str {

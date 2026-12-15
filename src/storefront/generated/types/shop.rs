@@ -197,11 +197,11 @@ pub struct ShopPayInstallmentsFinancingPlanTerm {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum ShopPayInstallmentsLoanType {
     #[serde(rename = "SPLIT_PAY")]
-    SPLITPAY,
+    SplitPay,
     #[serde(rename = "INTEREST_FREE")]
-    INTERESTFREE,
+    InterestFree,
     #[serde(rename = "INTEREST_BEARING")]
-    INTERESTBEARING,
+    InterestBearing,
 }
 
 /// A social login provider for customer accounts
@@ -218,11 +218,11 @@ pub struct SocialLoginProvider {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum SocialLoginProviderType {
     #[serde(rename = "GOOGLE")]
-    GOOGLE,
+    Google,
     #[serde(rename = "FACEBOOK")]
-    FACEBOOK,
+    Facebook,
     #[serde(rename = "APPLE")]
-    APPLE,
+    Apple,
 }
 
 /// Shop payment settings
@@ -255,26 +255,26 @@ pub struct PaymentSettings {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum AcceptedCardBrandsItem {
     #[serde(rename = "VISA")]
-    VISA,
+    Visa,
     #[serde(rename = "MASTERCARD")]
-    MASTERCARD,
+    Mastercard,
     #[serde(rename = "DISCOVER")]
-    DISCOVER,
+    Discover,
     #[serde(rename = "AMERICAN_EXPRESS")]
-    AMERICANEXPRESS,
+    AmericanExpress,
     #[serde(rename = "DINERS_CLUB")]
-    DINERSCLUB,
+    DinersClub,
     #[serde(rename = "JCB")]
-    JCB,
+    Jcb,
     #[serde(rename = "EFTPOS_AU")]
-    EFTPOSAU,
+    EftposAu,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum SupportedDigitalWalletsItem {
     #[serde(rename = "APPLE_PAY")]
-    APPLEPAY,
+    ApplePay,
     #[serde(rename = "GOOGLE_PAY")]
-    GOOGLEPAY,
+    GooglePay,
     #[serde(rename = "SHOPIFY_PAY")]
-    SHOPIFYPAY,
+    ShopifyPay,
 }

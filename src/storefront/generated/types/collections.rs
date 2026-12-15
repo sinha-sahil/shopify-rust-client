@@ -75,11 +75,11 @@ pub struct CollectionEdge {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum FilterType {
     #[serde(rename = "LIST")]
-    LIST,
+    List,
     #[serde(rename = "PRICE_RANGE")]
-    PRICERANGE,
+    PriceRange,
     #[serde(rename = "BOOLEAN")]
-    BOOLEAN,
+    Boolean,
 }
 
 /// A filter for products in a collection
@@ -107,34 +107,34 @@ pub struct FilterValue {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum CollectionSortKeys {
     #[serde(rename = "TITLE")]
-    TITLE,
+    Title,
     #[serde(rename = "UPDATED_AT")]
-    UPDATEDAT,
+    UpdatedAt,
     #[serde(rename = "ID")]
-    ID,
+    Id,
     #[serde(rename = "RELEVANCE")]
-    RELEVANCE,
+    Relevance,
 }
 
 /// Sort keys for products within a collection
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum ProductCollectionSortKeys {
     #[serde(rename = "TITLE")]
-    TITLE,
+    Title,
     #[serde(rename = "PRICE")]
-    PRICE,
+    Price,
     #[serde(rename = "BEST_SELLING")]
-    BESTSELLING,
+    BestSelling,
     #[serde(rename = "CREATED")]
-    CREATED,
+    Created,
     #[serde(rename = "ID")]
-    ID,
+    Id,
     #[serde(rename = "MANUAL")]
-    MANUAL,
+    Manual,
     #[serde(rename = "COLLECTION_DEFAULT")]
-    COLLECTIONDEFAULT,
+    CollectionDefault,
     #[serde(rename = "RELEVANCE")]
-    RELEVANCE,
+    Relevance,
 }
 
 /// Arguments for fetching collections

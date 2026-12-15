@@ -7,6 +7,8 @@ pub mod utils;
 
 use std::sync::Arc;
 
+pub const DEFAULT_API_VERSION: &str = "2026-04";
+
 use crate::common::types::RequestCallbacks;
 
 #[derive(Clone)]

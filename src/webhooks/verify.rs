@@ -2,9 +2,17 @@ use base64::{engine::general_purpose::STANDARD as BASE64, Engine};
 use hmac::{Hmac, Mac};
 use sha2::Sha256;
 
-use super::types::{OAuthRedirectParams, VerificationError};
+use super::types::{OAuthRedirectParams, VerificationError, WebhookHeaders};
 
 type HmacSha256 = Hmac<Sha256>;
+
+const HMAC_SHA256_BYTES: usize = 32;
+
+pub fn is_hmac_shaped(hmac_header: &str) -> bool {
+    BASE64
+        .decode(hmac_header)
+        .is_ok_and(|bytes| bytes.len() == HMAC_SHA256_BYTES)
+}
 
 pub fn verify_hmac(
     hmac_header: &str,
@@ -28,9 +36,8 @@ pub fn verify_hmac_from_headers(
     raw_body: &[u8],
     client_secret: &str,
 ) -> Result<(), VerificationError> {
-    let hmac_header = headers
-        .get("x-shopify-hmac-sha256")
-        .or_else(|| headers.get("X-Shopify-Hmac-SHA256"))
+    let hmac_header = WebhookHeaders::read(headers)
+        .hmac
         .ok_or(VerificationError::MissingHmacHeader)?;
 
     verify_hmac(hmac_header, raw_body, client_secret)

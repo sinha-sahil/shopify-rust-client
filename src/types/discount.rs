@@ -61,6 +61,7 @@ pub struct DiscountAutomaticAppDetails {
     pub async_usage_count: Option<i32>,
     pub applies_on_one_time_purchase: Option<bool>,
     pub applies_on_subscription: Option<bool>,
+    #[serde(rename = "appRecurringCycleLimit")]
     pub recurring_cycle_limit: Option<i32>,
     pub error_history: Option<FunctionsErrorHistory>,
     pub app_discount_type: AppDiscountType,

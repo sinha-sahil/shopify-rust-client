@@ -7,8 +7,10 @@ use types::{
     WebhookParseError, WebhookPayload,
 };
 
-pub use types::{OAuthRedirectParams, VerificationError};
-pub use verify::{verify_hmac, verify_hmac_from_headers, verify_oauth_redirect_hmac};
+pub use types::{OAuthRedirectParams, VerificationError, WebhookHeaders};
+pub use verify::{
+    is_hmac_shaped, verify_hmac, verify_hmac_from_headers, verify_oauth_redirect_hmac,
+};
 
 pub enum WebhookTopic {
     CustomersDataRequest,

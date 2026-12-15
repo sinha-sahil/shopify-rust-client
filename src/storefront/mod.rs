@@ -14,6 +14,8 @@ pub use crate::common::types::{
 };
 pub use crate::common::ServiceContext;
 
+use crate::common::DEFAULT_API_VERSION;
+
 use std::sync::Arc;
 
 pub struct ShopifyStorefront {
@@ -28,29 +30,31 @@ pub struct ShopifyStorefront {
 }
 
 impl ShopifyStorefront {
-    pub const DEFAULT_API_VERSION: &'static str = "2026-01";
-
     pub fn new(
         shop_url: String,
         storefront_access_token: String,
         api_version: Option<String>,
     ) -> Self {
-        Self::new_with_callbacks(shop_url, storefront_access_token, api_version, None, None)
+        Self::new_with_callbacks(
+            shop_url,
+            storefront_access_token,
+            api_version,
+            Arc::new(RequestCallbacks::none()),
+        )
     }
 
     pub fn new_with_callbacks(
         shop_url: String,
         storefront_access_token: String,
         api_version: Option<String>,
-        before_request: Option<BeforeRequestCallback>,
-        after_request: Option<AfterRequestCallback>,
+        callbacks: Arc<RequestCallbacks>,
     ) -> Self {
-        let api_version = api_version.unwrap_or_else(|| Self::DEFAULT_API_VERSION.to_string());
+        let api_version = api_version.unwrap_or_else(|| DEFAULT_API_VERSION.to_string());
         let ctx = ServiceContext::new(
             Arc::new(shop_url),
             Arc::new(api_version),
             Arc::new(storefront_access_token),
-            Arc::new(RequestCallbacks::new(before_request, after_request)),
+            callbacks,
         );
 
         ShopifyStorefront {

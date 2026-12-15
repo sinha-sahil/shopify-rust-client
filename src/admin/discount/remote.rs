@@ -163,7 +163,7 @@ pub async fn list_discounts(
                             asyncUsageCount
                             appliesOnOneTimePurchase
                             appliesOnSubscription
-                            recurringCycleLimit
+                            appRecurringCycleLimit: recurringCycleLimit
                             errorHistory {
                                 errorsFirstOccurredAt
                                 firstOccurredAt

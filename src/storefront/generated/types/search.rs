@@ -15,13 +15,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum SearchResultItemType {
     #[serde(rename = "PRODUCT")]
-    PRODUCT,
+    Product,
     #[serde(rename = "PAGE")]
-    PAGE,
+    Page,
     #[serde(rename = "ARTICLE")]
-    ARTICLE,
+    Article,
     #[serde(rename = "COLLECTION")]
-    COLLECTION,
+    Collection,
 }
 
 /// GraphQL type name for search result items
@@ -161,87 +161,87 @@ pub struct SearchQuerySuggestion {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum SearchSortKeys {
     #[serde(rename = "RELEVANCE")]
-    RELEVANCE,
+    Relevance,
     #[serde(rename = "PRICE")]
-    PRICE,
+    Price,
 }
 
 /// Types of resources to search
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum SearchType {
     #[serde(rename = "PRODUCT")]
-    PRODUCT,
+    Product,
     #[serde(rename = "PAGE")]
-    PAGE,
+    Page,
     #[serde(rename = "ARTICLE")]
-    ARTICLE,
+    Article,
 }
 
 /// Types of resources for predictive search
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum PredictiveSearchType {
     #[serde(rename = "PRODUCT")]
-    PRODUCT,
+    Product,
     #[serde(rename = "COLLECTION")]
-    COLLECTION,
+    Collection,
     #[serde(rename = "PAGE")]
-    PAGE,
+    Page,
     #[serde(rename = "ARTICLE")]
-    ARTICLE,
+    Article,
     #[serde(rename = "QUERY")]
-    QUERY,
+    Query,
 }
 
 /// How to treat the last word in the search query
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum SearchPrefixQueryType {
     #[serde(rename = "LAST")]
-    LAST,
+    Last,
     #[serde(rename = "NONE")]
-    NONE,
+    None,
 }
 
 /// How to handle unavailable products in search
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum SearchUnavailableProductsType {
     #[serde(rename = "SHOW")]
-    SHOW,
+    Show,
     #[serde(rename = "HIDE")]
-    HIDE,
+    Hide,
     #[serde(rename = "LAST")]
-    LAST,
+    Last,
 }
 
 /// Scope for predictive search result limit
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum PredictiveSearchLimitScope {
     #[serde(rename = "ALL")]
-    ALL,
+    All,
     #[serde(rename = "EACH")]
-    EACH,
+    Each,
 }
 
 /// Specifies fields to search within
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum SearchableField {
     #[serde(rename = "AUTHOR")]
-    AUTHOR,
+    Author,
     #[serde(rename = "BODY")]
-    BODY,
+    Body,
     #[serde(rename = "PRODUCT_TYPE")]
-    PRODUCTTYPE,
+    ProductType,
     #[serde(rename = "TAG")]
-    TAG,
+    Tag,
     #[serde(rename = "TITLE")]
-    TITLE,
+    Title,
     #[serde(rename = "VARIANTS_BARCODE")]
-    VARIANTSBARCODE,
+    VariantsBarcode,
     #[serde(rename = "VARIANTS_SKU")]
-    VARIANTSSKU,
+    VariantsSku,
     #[serde(rename = "VARIANTS_TITLE")]
-    VARIANTSTITLE,
+    VariantsTitle,
     #[serde(rename = "VENDOR")]
-    VENDOR,
+    Vendor,
 }
 
 /// Arguments for search queries
