@@ -1,3 +1,4 @@
+use super::common::UserError;
 use serde::{Deserialize, Serialize};
 
 /// A customer default email address (replaces the deprecated Customer.email)
@@ -44,4 +45,20 @@ pub struct CustomerContactNodes {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SearchCustomersResp {
     pub customers: CustomerContactNodes,
+}
+
+/// customerUpdate payload: the updated customer, or why Shopify refused
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CustomerUpdateResult {
+    /// Absent when Shopify refused the update
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub customer: Option<CustomerContact>,
+    #[serde(rename = "userErrors")]
+    pub user_errors: Vec<UserError>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CustomerUpdateResp {
+    #[serde(rename = "customerUpdate")]
+    pub customer_update: CustomerUpdateResult,
 }

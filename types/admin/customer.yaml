@@ -61,3 +61,25 @@ Customer:
     properties:
       customers:
         $ref: './types/admin/customer.yaml#/Customer/CustomerContactNodes'
+
+  CustomerUpdateResult:
+    type: object
+    description: 'customerUpdate payload: the updated customer, or why Shopify refused'
+    required:
+      - userErrors
+    properties:
+      customer:
+        $ref: './types/admin/customer.yaml#/Customer/CustomerContact'
+        description: 'Absent when Shopify refused the update'
+      userErrors:
+        type: array
+        items:
+          $ref: './types/admin/common.yaml#/Common/UserError'
+
+  CustomerUpdateResp:
+    type: object
+    required:
+      - customerUpdate
+    properties:
+      customerUpdate:
+        $ref: './types/admin/customer.yaml#/Customer/CustomerUpdateResult'
