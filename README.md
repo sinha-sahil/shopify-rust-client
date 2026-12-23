@@ -114,7 +114,7 @@ async fn main() {
 | **`client.bulk_operation`** | GraphQL | `run_query`, `run_mutation`, `cancel`, `get`, `list`, `create_staged_upload`, `export_*`, `stream_*` |
 | **`client.theme`** | GraphQL | `list`, `get_live`, `create_preview` |
 | **`client.access_scope`** | REST | `list` |
-| **`client.customer`** | GraphQL | `search` |
+| **`client.customer`** | GraphQL | `search`, `update_email` |
 
 Admin services live under `shopify_client::admin::*` (also re-exported as `shopify_client::services::*` for back-compat with pre-0.19 releases). Request/response types live under `shopify_client::types::*`.
 

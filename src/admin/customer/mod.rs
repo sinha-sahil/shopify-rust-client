@@ -5,7 +5,7 @@ use crate::common::ServiceContext;
 use std::sync::Arc;
 
 use crate::{
-    admin::generated::types::customer::SearchCustomersResp,
+    admin::generated::types::customer::{CustomerUpdateResp, SearchCustomersResp},
     common::types::{APIError, RequestCallbacks},
 };
 
@@ -37,11 +37,21 @@ impl CustomerService {
     pub async fn search(&self, query: &str, first: u32) -> Result<SearchCustomersResp, APIError> {
         remote::search_customers(&self.ctx, query, first).await
     }
+
+    /// Sets the customer's email. Shopify refuses an email another customer has, and says so
+    /// in `userErrors` (the response is still a success); check them before trusting `customer`.
+    pub async fn update_email(
+        &self,
+        id: &str,
+        email: &str,
+    ) -> Result<CustomerUpdateResp, APIError> {
+        remote::update_customer_email(&self.ctx, id, email).await
+    }
 }
 
 #[cfg(test)]
 mod tests {
-    use crate::admin::generated::types::customer::SearchCustomersResp;
+    use crate::admin::generated::types::customer::{CustomerUpdateResp, SearchCustomersResp};
 
     #[test]
     fn customers_parse_with_the_default_email_and_phone_when_present() {
@@ -85,5 +95,38 @@ mod tests {
             serde_json::from_str(r#"{"customers":{"nodes":[]}}"#).expect("an empty search");
 
         assert!(resp.customers.nodes.is_empty());
+    }
+
+    #[test]
+    fn an_update_parses_the_customer_with_its_new_email() {
+        let resp: CustomerUpdateResp = serde_json::from_str(
+            r#"{"customerUpdate":{"customer":{"id":"gid://shopify/Customer/1","defaultEmailAddress":{"emailAddress":"new@example.com"},"defaultPhoneNumber":{"phoneNumber":"+919876543210"}},"userErrors":[]}}"#,
+        )
+        .expect("a customerUpdate response");
+
+        let update = resp.customer_update;
+        assert!(update.user_errors.is_empty());
+        assert_eq!(
+            update
+                .customer
+                .and_then(|c| c.default_email_address)
+                .map(|e| e.email_address),
+            Some("new@example.com".to_string())
+        );
+    }
+
+    #[test]
+    fn a_refused_update_parses_its_user_errors_and_no_customer() {
+        let resp: CustomerUpdateResp = serde_json::from_str(
+            r#"{"customerUpdate":{"customer":null,"userErrors":[{"field":["email"],"message":"Email has already been taken"}]}}"#,
+        )
+        .expect("a refused customerUpdate");
+
+        let update = resp.customer_update;
+        assert!(update.customer.is_none());
+        assert_eq!(
+            update.user_errors[0].message,
+            "Email has already been taken"
+        );
     }
 }
